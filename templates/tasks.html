@@ -1,0 +1,57 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>Task List</h2>
+
+<table
+    id="tasks_table"
+    class="table table-bordered table-striped mt-4"
+>
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Task Name</th>
+            <th>Description</th>
+            <th>Due Date</th>
+            <th>Max Marks</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for task in tasks %}
+            <tr>
+                <td>{{ task.task_id }}</td>
+                <td>{{ task.task_name }}</td>
+                <td>{{ task.task_description }}</td>
+                <td>{{ task.deu_date }}</td>
+                <td>{{ task.maximum_marks }}</td>
+                <td>
+                    <a
+                        href="/edit_task/{{ task.tasks_id }}"
+                        class="btn btn-sm btn-warning"
+                    >
+                        Edit
+                    </a>
+                    <a
+                        href="/delete_task/{{ task.tasks_id }}"
+                        class="btn btn-sm btn-danger"
+                        onclick="return confirm('Are you sure you want to delete this task?');"
+                    >
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+
+{% block script %}
+    <script>
+        $(document).ready(function () {
+            $('#tasks_table').DataTable();
+        });
+    </script>
+{% endblock %}
